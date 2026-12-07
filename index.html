@@ -139,5 +139,13 @@
     </dialog>
     <noscript>请开启 JavaScript 以查看圣诞树。</noscript>
     <script type="module" src="./src/main.js"></script>
+    <script>
+      if (new URLSearchParams(location.search).has("lock")) {
+        document.querySelector("#upload")?.style.setProperty("display", "none");
+        document
+          .querySelector("#reset-photos")
+        ?.style.setProperty("display", "none");
+      }
+    </script>
   </body>
 </html>
