@@ -51,7 +51,7 @@ export class PhotoGallery {
           : sourceFiles ||
       Array.from(
         { length: 12 },
-        (_, i) => `./assets/photos/${theme}/${i + 1}.jpg`,
+        () => "./assets/photos/custom.jpg",
         );
     this.entries = files.map((src, i) => {
       const material = new THREE.SpriteMaterial({
