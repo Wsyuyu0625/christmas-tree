@@ -400,7 +400,7 @@ body.ready #greeting {
     font-size: 27px;
   }
   .toolbar {
-    bottom: max(12px, env(safe-area-inset-bottom));
+    bottom: max(64px, env(safe-area-inset-bottom));
     flex-wrap: wrap;
     width: 96%;
     gap: 5px;
