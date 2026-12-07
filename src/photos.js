@@ -41,13 +41,18 @@ export class PhotoGallery {
     this.resetViewer();
     const version = ++this.version;
     this.clearEntries();
+    const sourceFiles = urls || this.customPhotos;
     const files =
-      urls ||
-      this.customPhotos ||
+        sourceFiles && sourceFiles.length > 0 && sourceFiles.length < 12
+      ? Array.from(
+        { length: 12 },
+        (_, i) => sourceFiles[i % sourceFiles.length],
+        )
+          : sourceFiles ||
       Array.from(
         { length: 12 },
         (_, i) => `./assets/photos/${theme}/${i + 1}.jpg`,
-      );
+        );
     this.entries = files.map((src, i) => {
       const material = new THREE.SpriteMaterial({
         transparent: true,
