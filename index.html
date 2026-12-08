@@ -38,7 +38,8 @@
         <button id="scene-mode" aria-pressed="false">照片爱心</button>
         <button id="upload" aria-describedby="photo-picker-help">选择照片</button>
         <button id="reset-photos" hidden>恢复示例</button>
-        <button id="gestures" aria-pressed="false">开启手势互动</button>
+        <button id="gestures" aria-pressed="false">开启手势互动</button>          
+                  <button id="music" aria-pressed="false">🎵 音乐</button>
         <button
           class="gesture-help-trigger"
           aria-haspopup="dialog"
@@ -138,7 +139,8 @@
       </div>
     </dialog>
     <noscript>请开启 JavaScript 以查看圣诞树。</noscript>
-    <script type="module" src="./src/main.js"></script>
+        <audio id="bgm" src="./assets/jingle-bells.mp3" loop preload="none"></audio>
+        <script type="module" src="./src/main.js"></script>
     <script>
       {
         const q = new URLSearchParams(location.search);
@@ -161,5 +163,24 @@
         ?.style.setProperty("display", "none");
       }
     </script>
-  </body>
+      <script>
+        const bgm = document.querySelector("#bgm");
+        const musicBtn = document.querySelector("#music");
+      musicBtn?.addEventListener("click", async () => {
+        if (!bgm) return;
+        if (bgm.paused) {
+          try {
+            await bgm.play();
+            musicBtn.setAttribute("aria-pressed", "true");
+            musicBtn.textContent = "🎵 音乐开";
+          } catch {}
+        } else {
+          bgm.pause();
+          musicBtn.setAttribute("aria-pressed", "false");
+          musicBtn.textContent = "🎵 音乐";
+        }
+      });
+    </script>
+    <!-- Music: "Jingle Bells" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ -->
+</body>
 </html>
