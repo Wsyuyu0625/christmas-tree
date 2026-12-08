@@ -23,7 +23,7 @@
   </head>
   <body data-theme="pink">
     <canvas id="scene" aria-label="旋转的粒子圣诞树"></canvas>
-    <h1 id="greeting">威龙and小麦</h1>
+    <h1 id="greeting">Merry Christmas</h1>
     <div id="photo-access" aria-label="圣诞树照片"></div>
     <div id="hud">
       <nav class="toolbar" id="scene-controls" aria-label="圣诞树控制">
@@ -140,6 +140,20 @@
     <noscript>请开启 JavaScript 以查看圣诞树。</noscript>
     <script type="module" src="./src/main.js"></script>
     <script>
+      {
+        const q = new URLSearchParams(location.search);
+        const to = q.get("to");
+        const msg = q.get("msg");
+        const h1 = document.querySelector("#greeting");
+        if (h1 && to) h1.textContent = to;
+        if (h1 && msg) {
+          const span = document.createElement("span");
+          span.textContent = msg;
+          span.style.cssText =
+            "display:block;font-size:.42em;font-weight:400;letter-spacing:.04em;margin-top:.42em;opacity:.9";
+          h1.appendChild(span);
+        }
+      }
       if (new URLSearchParams(location.search).has("lock")) {
         document.querySelector("#upload")?.style.setProperty("display", "none");
         document
